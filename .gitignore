@@ -1,0 +1,50 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Local database
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Backup and temporary files
+*.bak
+*.tmp
+*.log
+
+# Original dataset archive
+*.zip
+
+# Temporary development scripts
+/upgrade_*.py
+/fix_*.py
+/connect_frontend.py
+/find_*.py
+/inspect_dataset.py
+/audit_dataset.py
+
+# Local API testing scripts
+/test_gemini.py
+/test_gemini_mcp.py
+/test_agent.py
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

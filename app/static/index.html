@@ -1,0 +1,681 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Twiggy Genie - Your intelligent MCP-powered food ordering assistant">
+
+    <title>Twiggy Genie | AI Food Assistant</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <script src="/static/script.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <div class="brand-logo">TG</div>
+
+            <div>
+                <h1>Twiggy Genie</h1>
+                <p>Your cravings. Your rules. Your Genie.</p>
+            </div>
+
+        </div>
+
+        <div class="header-actions">
+
+            <span class="connection-status" id="connectionStatus">
+                Connecting...
+            </span>
+
+            <button id="profileButton" class="secondary-button">
+                My Profile
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- USER PROFILE SETUP -->
+
+    <dialog id="profileDialog" class="profile-dialog">
+
+        <form id="profileForm">
+
+            <div class="dialog-heading">
+
+                <span class="eyebrow">PERSONALIZE YOUR EXPERIENCE</span>
+
+                <h2>Meet your food Genie</h2>
+
+                <p>Tell us your preferences. We'll take care of the rest.</p>
+
+            </div>
+
+            <label for="city">Delivery city</label>
+
+            <select id="city" required>
+
+                <option value="Chennai">Chennai</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Pune">Pune</option>
+
+            </select>
+
+
+            <label for="diet">Diet preference</label>
+
+            <select id="diet" required>
+
+                <option value="veg">Vegetarian</option>
+                <option value="jain">Jain</option>
+                <option value="eggetarian">Eggetarian</option>
+                <option value="nonveg">Non-vegetarian</option>
+
+            </select>
+
+
+            <fieldset class="allergen-group">
+
+                <legend>Allergens to avoid</legend>
+
+                <div class="allergen-options">
+
+                    <label>
+                        <input type="checkbox" name="allergen" value="peanut">
+                        Peanut
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="allergen" value="tree_nut">
+                        Tree nuts
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="allergen" value="dairy">
+                        Dairy
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="allergen" value="gluten">
+                        Gluten
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="allergen" value="soy">
+                        Soy
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="allergen" value="egg">
+                        Egg
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="allergen" value="shellfish">
+                        Shellfish
+                    </label>
+
+                </div>
+
+            </fieldset>
+
+
+            <label for="budget">Maximum budget (INR)</label>
+
+            <input type="number"
+                   id="budget"
+                   min="1"
+                   step="0.01"
+                   value="500"
+                   required>
+
+
+            <label for="address">Delivery address</label>
+
+            <textarea id="address"
+                      rows="2"
+                      placeholder="Enter your delivery address"
+                      required></textarea>
+
+
+            <p id="profileError"
+               class="error-message"
+               role="alert"></p>
+
+
+            <button type="submit"
+                    id="profileSubmit"
+                    class="primary-button full-width">
+
+                Start ordering
+
+            </button>
+
+            <button type="button"
+                    id="closeProfile"
+                    class="secondary-button full-width">
+
+                Close
+
+            </button>
+
+            <p class="small-note">
+                Demo application. No real payments or food deliveries.
+            </p>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- ACTIVE USER PROFILE -->
+
+    <section class="profile-strip">
+
+        <div class="profile-detail">
+
+            <span class="detail-label">Location</span>
+
+            <strong id="activeCity">Not selected</strong>
+
+        </div>
+
+        <div class="profile-detail">
+
+            <span class="detail-label">Diet</span>
+
+            <strong id="activeDiet">Not selected</strong>
+
+        </div>
+
+        <div class="profile-detail">
+
+            <span class="detail-label">Allergens</span>
+
+            <strong id="activeAllergens">Not selected</strong>
+
+        </div>
+
+        <div class="profile-detail">
+
+            <span class="detail-label">Budget</span>
+
+            <strong id="activeBudget">Rs. 0</strong>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN APPLICATION -->
+
+    <main class="workspace">
+
+
+        <!-- CHAT SECTION -->
+
+        <section class="chat-panel">
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <span class="eyebrow">AI FOOD ASSISTANT</span>
+
+                    <h2>Chat with Genie</h2>
+
+                </div>
+
+                <span class="technology-label">
+                    Powered by Gemini + MCP
+                </span>
+
+            </div>
+
+
+            <!-- CHAT MESSAGES -->
+
+            <div id="chatMessages"
+                 class="chat-messages"
+                 role="log"
+                 aria-live="polite">
+
+                <article class="message assistant-message">
+
+                    <div class="message-avatar">G</div>
+
+                    <div class="message-content">
+
+                        <span class="message-author">Genie</span>
+
+                        <p>
+                            Hey! I'm your personal food assistant.
+                            Tell me what you're craving today.
+                        </p>
+
+                        <p>
+                            I'll help you find dishes that match your
+                            diet, allergies and budget.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- SUGGESTED PROMPTS -->
+
+                <div id="suggestedPrompts"
+                     class="suggested-prompts">
+
+                    <button class="prompt-button"
+                            data-prompt="Find South Indian restaurants in my city">
+
+                        Explore restaurants
+
+                    </button>
+
+                    <button class="prompt-button"
+                            data-prompt="Suggest a meal within my budget">
+
+                        Budget-friendly meal
+
+                    </button>
+
+                    <button class="prompt-button"
+                            data-prompt="Find something spicy that matches my diet">
+
+                        Something spicy
+
+                    </button>
+
+                    <button class="prompt-button"
+                            data-prompt="Show my cart">
+
+                        View my cart
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOADING INDICATOR -->
+
+            <div id="typingIndicator"
+                 class="typing-indicator"
+                 role="status"
+                 hidden>
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+                Genie is working on your request...
+
+            </div>
+
+
+            <!-- ORDER CONFIRMATION -->
+
+            <div id="confirmationPanel"
+                 class="confirmation-panel"
+                 hidden>
+
+                <h3>Confirm your order</h3>
+
+                <p id="confirmationSummary"></p>
+
+                <p id="highValueWarning"
+                   class="warning-message"
+                   hidden>
+
+                    This order exceeds Rs. 2000.
+                    Please review the total carefully.
+
+                </p>
+
+                <div class="confirmation-actions">
+
+                    <button id="rejectOrderButton"
+                            class="secondary-button">
+
+                        No, go back
+
+                    </button>
+
+                    <button id="confirmOrderButton"
+                            class="primary-button">
+
+                        Yes, confirm order
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- CHAT INPUT -->
+
+            <form id="chatForm" class="chat-form">
+
+                <textarea id="messageInput"
+                          placeholder="Ask Genie anything about food..."
+                          rows="1"
+                          maxlength="2000"
+                          aria-label="Your message"
+                          required></textarea>
+
+                <button id="sendButton"
+                        type="submit"
+                        class="send-button">
+
+                    Send
+
+                </button>
+
+            </form>
+
+            <p class="chat-disclaimer">
+
+                Genie checks your preferences before adding food.
+                Orders require your confirmation.
+
+            </p>
+
+        </section>
+
+
+        <!-- RIGHT SIDEBAR -->
+
+        <aside class="sidebar">
+
+
+            <!-- SHOPPING CART -->
+
+            <section class="cart-panel">
+
+                <div class="panel-heading">
+
+                    <h2>Your cart</h2>
+
+                    <span id="cartCount" class="cart-count">
+                        0 items
+                    </span>
+
+                </div>
+
+                <div id="cartItems" class="cart-items">
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">🛒</div>
+
+                        <h3>Your cart is empty</h3>
+
+                        <p>Ask Genie to find something delicious.</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUDGET PROGRESS -->
+
+                <div class="budget-section">
+
+                    <div class="budget-heading">
+
+                        <span>Budget usage</span>
+
+                        <strong id="budgetPercentage">0%</strong>
+
+                    </div>
+
+                    <progress id="budgetProgress"
+                              value="0"
+                              max="100">
+
+                    </progress>
+
+                    <p id="remainingBudget">
+                        Set your budget to get started.
+                    </p>
+
+                </div>
+
+
+                <!-- CART TOTAL -->
+
+                <div class="cart-total">
+
+                    <span>Total</span>
+
+                    <strong id="cartTotal">Rs. 0.00</strong>
+
+                </div>
+
+
+                <button id="checkoutButton"
+                        class="primary-button full-width"
+                        disabled>
+
+                    Proceed to checkout
+
+                </button>
+
+                <button id="clearCartButton"
+                        class="secondary-button full-width"
+                        disabled>
+
+                    Clear cart
+
+                </button>
+
+                <p id="cartError"
+                   class="error-message"
+                   role="alert"></p>
+
+            </section>
+
+
+            <!-- MCP TOOL ACTIVITY -->
+
+            <section class="tools-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <span class="eyebrow">TRANSPARENT AI</span>
+
+                        <h2>MCP Tool Activity</h2>
+
+                    </div>
+
+                    <span id="toolCount" class="cart-count">
+                        0 calls
+                    </span>
+
+                </div>
+
+                <div id="toolActivity"
+                     class="tool-activity"
+                     aria-live="polite">
+
+                    <p class="muted-text">
+
+                        Tool executions will appear here
+                        as Genie processes your requests.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ORDER TRACKING -->
+
+            <section id="orderPanel"
+                     class="order-panel"
+                     hidden>
+
+                <div class="panel-heading">
+
+                    <h2>Track your order</h2>
+
+                </div>
+
+                <p class="detail-label">Order ID</p>
+
+                <p id="orderId" class="order-id"></p>
+
+                <div class="order-status-heading">
+
+                    <span>Status</span>
+
+                    <strong id="orderStatus">PLACED</strong>
+
+                </div>
+
+                <ol id="orderTimeline" class="order-timeline">
+
+                    <li data-status="PLACED">
+                        Order placed
+                    </li>
+
+                    <li data-status="ACCEPTED">
+                        Restaurant accepted
+                    </li>
+
+                    <li data-status="PREPARING">
+                        Preparing your food
+                    </li>
+
+                    <li data-status="OUT_FOR_DELIVERY">
+                        Out for delivery
+                    </li>
+
+                    <li data-status="DELIVERED">
+                        Delivered
+                    </li>
+
+                </ol>
+
+                <button id="refreshOrderButton"
+                        class="secondary-button full-width">
+
+                    Refresh status
+
+                </button>
+
+                <button id="advanceOrderButton"
+                        class="secondary-button full-width">
+
+                    Simulate next status
+
+                </button>
+
+                <button id="cancelOrderButton"
+                        class="danger-button full-width">
+
+                    Cancel order
+
+                </button>
+
+                <p id="orderError"
+                   class="error-message"
+                   role="alert"></p>
+
+            </section>
+
+
+            <!-- SAFETY SHIELD -->
+
+            <section class="safety-panel">
+
+                <div class="safety-heading">
+
+                    <span class="shield-icon">🛡️</span>
+
+                    <div>
+
+                        <h3>Genie Safety Shield</h3>
+
+                        <p>Backend-enforced safeguards</p>
+
+                    </div>
+
+                </div>
+
+                <div class="safety-rule">
+                    <span>✓</span> Diet restrictions
+                </div>
+
+                <div class="safety-rule">
+                    <span>✓</span> Allergen protection
+                </div>
+
+                <div class="safety-rule">
+                    <span>✓</span> Budget enforcement
+                </div>
+
+                <div class="safety-rule">
+                    <span>✓</span> Order confirmation
+                </div>
+
+                <div class="safety-rule">
+                    <span>✓</span> User-specific access
+                </div>
+
+            </section>
+
+        </aside>
+
+    </main>
+
+
+    <!-- NOTIFICATION -->
+
+    <div id="toast"
+         class="toast"
+         role="status"
+         hidden></div>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>Twiggy Genie &bull; India AI Open</p>
+
+        <p>FastAPI &bull; MCP &bull; Gemini &bull; SQLite</p>
+
+    </footer>
+
+</body>
+
+</html>
