@@ -1,656 +1,606 @@
+# Twiggy Genie
 
+An AI-powered food ordering assistant that connects natural language conversations to a food commerce backend using the Model Context Protocol (MCP).
 
-\# Twiggy Genie
+Built for the **AccioJob India AI Open – Round 2 AI Engineer Challenge**.
 
+## Live Demo
 
+| Resource | URL |
+|---|---|
+| Live application | https://twiggy-genie-khg8.onrender.com |
+| Public MCP endpoint | https://twiggy-genie-khg8.onrender.com/mcp/ |
+| API documentation | https://twiggy-genie-khg8.onrender.com/docs |
+| Health endpoint | https://twiggy-genie-khg8.onrender.com/health |
+| GitHub repository | https://github.com/Dhanuja57/twiggy-genie |
 
-An AI-powered food ordering assistant that enables users to discover restaurants, explore menus, manage carts and place orders through natural language conversations using the Model Context Protocol (MCP).
+The application is deployed on Render's free hosting tier. The first request after inactivity may experience a cold-start delay.
 
+The MCP endpoint requires a valid bearer token and is intended for MCP-compatible clients, not direct browser navigation.
 
+## Project Overview
 
-Built for the AccioJob India AI Open - Round 2 AI Engineer Challenge.
+Twiggy Genie enables users to discover restaurants, explore menus, manage carts and place simulated food orders through natural language conversations.
 
+Users can specify dietary preferences, allergies, budgets, cuisine preferences, spice levels and delivery requirements.
 
+The system combines Gemini-powered reasoning with deterministic backend validation to support personalized and controlled food ordering.
 
-\## Project Overview
+## Key Features
 
+- Natural language food ordering
 
+- Personalized and isolated user profiles
 
-Twiggy Genie connects an AI assistant to a food commerce backend through MCP. Users can describe their food preferences, dietary restrictions, allergies, budget and delivery requirements in natural language.
+- Restaurant and menu discovery
 
+- Dietary and allergen filtering
 
+- Budget-aware recommendations
 
-The system combines Gemini-powered reasoning with deterministic backend safety checks to support personalized and controlled food ordering.
+- Estimated delivery time filtering
 
+- Multi-turn conversations
 
+- Streaming AI responses
 
-\## Key Features
+- Visible tool execution traces
 
+- Live cart management
 
+- Explicit order confirmation
 
-\- Natural language food ordering
+- High-value order warnings
 
-\- Personalized user profiles
+- Order tracking and cancellation
 
-\- Restaurant and menu discovery
+- Prompt injection sanitization
 
-\- Dietary and allergen filtering
+- Authenticated remote MCP integration
 
-\- Budget-aware recommendations and cart validation
+- Automatic database initialization and seeding
 
-\- Estimated delivery time filtering
-
-\- Multi-turn conversations
-
-\- Live cart management
-
-\- Streaming AI responses
-
-\- Visible tool execution traces
-
-\- Explicit order confirmation
-
-\- High-value order warnings
-
-\- Order tracking and cancellation
-
-\- Prompt injection sanitization
-
-\- Remote MCP integration
-
-\- Automated database initialization
-
-
-
-\## Technology Stack
-
-
+## Technology Stack
 
 | Component | Technology |
-
 |---|---|
-
 | Programming language | Python 3.14 |
-
 | Backend | FastAPI |
-
 | Application server | Uvicorn |
-
 | AI model | Gemini 3.5 Flash Lite |
-
 | AI SDK | Google GenAI |
-
 | Tool integration | Model Context Protocol |
-
+| MCP SDK | MCP Python SDK 2.4.0 |
 | MCP transport | Streamable HTTP |
-
+| HTTP client | httpx2 |
 | Database | SQLite |
-
 | Frontend | HTML, CSS, JavaScript |
-
 | Authentication | Per-user bearer tokens |
-
 | Configuration | Python-dotenv |
-
 | Validation | Pydantic |
+| Deployment | Render |
+| Version control | Git and GitHub |
 
+## Dataset
 
+The application uses the Twiggy Genie dataset supplied for the challenge.
 
-\## Dataset
-
-
-
-The application uses the Twiggy Genie dataset provided for the challenge.
-
-
-
-\- 120 restaurants
-
-\- 3,000 dishes
-
-\- 6 cities
-
-\- 40 sample evaluation intents
-
-
+| Dataset component | Count |
+|---|---:|
+| Restaurants | 120 |
+| Dishes | 3,000 |
+| Supported cities | 6 |
+| Sample evaluation intents | 40 |
+| Evaluated intents | 25 |
 
 Supported cities:
 
+- Bengaluru
 
+- Mumbai
 
-\- Bengaluru
+- Delhi
 
-\- Mumbai
+- Hyderabad
 
-\- Delhi
+- Pune
 
-\- Hyderabad
+- Chennai
 
-\- Pune
+The database is automatically initialized and seeded during application startup. Repeatable seeding prevents duplicate catalogue records.
 
-\- Chennai
+## System Architecture
 
+```mermaid
 
+flowchart TD
 
-The database is automatically initialized and seeded when the application starts.
+    A[User] --> B[Genie Web Application]
 
+    B --> C[FastAPI Chat API]
 
+    C --> D[Gemini AI Agent]
 
-\## System Architecture
+    D --> E[MCP Client]
 
+    E --> F[Authenticated MCP Server]
 
+    X[External MCP Client] --> F
 
-&#x20;   User
+    F --> G[Commerce and Safety Services]
 
-&#x20;     |
+    G --> H[(SQLite Database)]
 
-&#x20;     v
+    C --> I[Conversation and Confirmation State]
 
-&#x20;   Genie Web Application
+```
 
-&#x20;     |
+The web assistant communicates with the MCP server through a real MCP client using Streamable HTTP.
 
-&#x20;     v
+External MCP-compatible clients can independently connect to the same authenticated MCP server.
 
-&#x20;   FastAPI Chat API
+For detailed architecture and implementation decisions, see [ARCHITECTURE.md](ARCHITECTURE.md).
 
-&#x20;     |
+## Local Installation
 
-&#x20;     v
+### 1. Clone the repository
 
-&#x20;   Gemini AI Agent
+```bash
 
-&#x20;     |
+git clone https://github.com/Dhanuja57/twiggy-genie.git
 
-&#x20;     v
+cd twiggy-genie
 
-&#x20;   MCP Client
+```
 
-&#x20;     |
+### 2. Create a virtual environment
 
-&#x20;     v
+```bash
 
-&#x20;   MCP Server
+python -m venv .venv
 
-&#x20;     |
-
-&#x20;     v
-
-&#x20;   Commerce and Safety Services
-
-&#x20;     |
-
-&#x20;     v
-
-&#x20;   SQLite Database
-
-
-
-External MCP-compatible clients can also communicate directly with the authenticated MCP server.
-
-
-
-For detailed architecture, refer to ARCHITECTURE.md.
-
-
-
-\## Local Installation
-
-
-
-\### 1. Clone the repository
-
-
-
-&#x20;   git clone https://github.com/dhanuja57/twiggy-genie.git
-
-&#x20;   cd twiggy-genie
-
-
-
-\### 2. Create a virtual environment
-
-
-
-&#x20;   python -m venv .venv
-
-
+```
 
 Windows PowerShell:
 
+```powershell
 
+.\.venv\Scripts\Activate.ps1
 
-&#x20;   .\\.venv\\Scripts\\Activate.ps1
-
-
+```
 
 Linux or macOS:
 
+```bash
 
+source .venv/bin/activate
 
-&#x20;   source .venv/bin/activate
+```
 
+### 3. Install dependencies
 
+```bash
 
-\### 3. Install dependencies
+python -m pip install -r requirements.txt
 
+```
 
+### 4. Configure environment variables
 
-&#x20;   python -m pip install -r requirements.txt
+Windows PowerShell:
 
+```powershell
 
+Copy-Item .env.example .env
 
-\### 4. Configure environment variables
+```
 
+Linux or macOS:
 
+```bash
 
-Copy .env.example to .env.
+cp .env.example .env
 
+```
 
+Update the private `.env` file:
 
-Add your own Gemini API key to the private .env file.
+```env
 
+GEMINI_API_KEY=your_actual_api_key
 
+MCP_URL=http://127.0.0.1:8000/mcp/
 
-&#x20;   GEMINI\_API\_KEY=your\_actual\_api\_key
+MCP_ISSUER_URL=http://localhost:8000
 
-&#x20;   MCP\_URL=http://127.0.0.1:8000/mcp/
+```
 
-&#x20;   MCP\_ISSUER\_URL=http://localhost:8000
+A valid Gemini API key is required for AI chat functionality.
 
+Never commit the actual `.env` file or expose API keys and bearer tokens.
 
+### 5. Start the application
 
-Never commit the actual .env file.
+```bash
 
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
 
+```
 
-\### 5. Start the application
+The database and restaurant catalogue are initialized automatically.
 
+### 6. Open the application
 
+| Resource | Local URL |
+|---|---|
+| Web application | http://localhost:8000 |
+| Swagger documentation | http://localhost:8000/docs |
+| Health endpoint | http://localhost:8000/health |
+| MCP endpoint | http://localhost:8000/mcp/ |
 
-&#x20;   python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
-
-
-
-The database and catalogue are initialized automatically.
-
-
-
-\### 6. Open the application
-
-
-
-\- Web application: http://localhost:8000
-
-\- Swagger documentation: http://localhost:8000/docs
-
-\- Health endpoint: http://localhost:8000/health
-
-\- MCP endpoint: http://localhost:8000/mcp/
-
-
-
-\## Authentication
-
-
+## Authentication
 
 The application supports isolated user profiles using bearer tokens.
 
-
-
 Create a user through:
 
+```http
 
+POST /api/eval/token
 
-&#x20;   POST /api/eval/token
+Content-Type: application/json
 
-
+```
 
 Example request:
 
+```json
 
+{
 
-&#x20;   {
+    "diet": "veg",
 
-&#x20;       "diet": "veg",
+    "allergens": ["peanut"],
 
-&#x20;       "allergens": \["peanut"],
+    "city": "Chennai",
 
-&#x20;       "city": "Chennai",
+    "budget": 500,
 
-&#x20;       "budget": 500,
+    "address": "Demo Delivery Address"
 
-&#x20;       "address": "Demo Delivery Address"
+}
 
-&#x20;   }
-
-
+```
 
 Use the returned token in authenticated requests:
 
+```http
 
+Authorization: Bearer YOUR_TOKEN
 
-&#x20;   Authorization: Bearer YOUR\_TOKEN
-
-
+```
 
 Each user's profile, cart and orders are isolated.
 
+The token is generated dynamically and is not hardcoded in the application or public MCP test script.
 
+## MCP Tools
 
-\## MCP Tools
-
-
-
-The MCP server exposes 11 tools.
-
-
+The MCP server exposes 11 tools, including all eight mandatory challenge tools.
 
 | Tool | Purpose |
-
 |---|---|
-
-| search\_restaurants | Discover matching restaurants |
-
-| get\_menu | Retrieve filtered restaurant menus |
-
-| add\_to\_cart | Add a dish to the cart |
-
-| view\_cart | Retrieve current cart |
-
-| update\_cart\_item | Modify item quantity |
-
-| remove\_from\_cart | Remove a dish |
-
-| clear\_cart | Empty the cart |
-
-| preview\_order | Generate order summary and confirmation ID |
-
-| place\_order | Place an order using a valid confirmation ID |
-
-| track\_order | Retrieve order status |
-
-| cancel\_order | Cancel an eligible order |
-
-
+| `search_restaurants` | Discover matching restaurants |
+| `get_menu` | Retrieve filtered restaurant menus |
+| `add_to_cart` | Add a dish to the cart |
+| `view_cart` | Retrieve the current cart |
+| `update_cart_item` | Set an item's quantity |
+| `remove_from_cart` | Remove a dish |
+| `clear_cart` | Empty the cart |
+| `preview_order` | Generate an order summary and confirmation ID |
+| `place_order` | Place an order using a valid confirmation ID |
+| `track_order` | Retrieve order status |
+| `cancel_order` | Cancel an eligible order |
 
 The server uses Streamable HTTP and per-user bearer-token authentication.
 
+DNS rebinding protection, host validation and origin validation remain enabled. Local development hosts and the deployed Render hostname are explicitly allowed.
 
+## Public MCP Verification
 
-External MCP connectivity was verified using MCP Inspector.
+The public MCP server was successfully verified using an external Python MCP client.
 
+The reproducible test is available in [test_public_mcp.py](test_public_mcp.py).
 
+After installing the project dependencies, run:
 
-\## Safety Guardrails
+```bash
 
+python test_public_mcp.py
 
+```
+
+The script:
+
+1\. Creates an isolated test user through the public API.
+
+2\. Obtains a bearer token dynamically.
+
+3\. Initializes a remote MCP session.
+
+4\. Discovers all 11 registered tools.
+
+5\. Verifies the presence of all eight mandatory tools.
+
+6\. Executes an authenticated restaurant search.
+
+Observed results:
+
+| Verification | Result |
+|---|---|
+| Public token generation | Passed |
+| Public MCP session initialization | Passed |
+| Registered tools discovered | 11 |
+| Mandatory tools available | 8/8 |
+| Authenticated restaurant search | Passed |
+| Direct unauthenticated browser access | Rejected |
+
+Local MCP connectivity was also verified using MCP Inspector.
+
+The public test does not require a Gemini API key and does not consume Gemini inference quota.
+
+Its scope is authentication, tool discovery and restaurant search rather than execution of every MCP tool.
+
+## Safety Guardrails
 
 Safety restrictions are enforced in backend services rather than relying exclusively on AI instructions.
 
-
-
-\### Dietary Safety
-
-
+### Dietary Safety
 
 Supports vegetarian, non-vegetarian, Jain and eggetarian profiles.
 
+Authenticated dietary restrictions cannot be relaxed through MCP search parameters.
 
+### Allergen Protection
 
-\### Allergen Protection
+Profile allergens are combined with additional requested exclusions during discovery.
 
+Dishes containing allergens excluded by the authenticated profile are rejected during cart validation.
 
-
-Dishes containing allergens excluded by the user are rejected during cart validation.
-
-
-
-\### Budget Protection
-
-
+### Budget Protection
 
 Cart additions and order placement are validated against the user's budget.
 
-
-
-\### Restaurant Availability
-
-
+### Restaurant Availability
 
 Closed restaurants cannot accept new orders.
 
-
-
-\### Order Confirmation
-
-
+### Order Confirmation
 
 Orders require a valid, unexpired, user-specific confirmation ID generated by the preview operation.
 
+Confirmation IDs expire after 10 minutes and cannot be reused.
 
+Cart changes invalidate pending order previews.
 
-The web assistant handles explicit confirmation separately from Gemini tool selection.
+The web assistant handles explicit user confirmation separately from Gemini tool selection. The final order-placement operation is not directly exposed to Gemini.
 
+External MCP clients are responsible for obtaining genuine user approval before using a confirmation ID.
 
-
-Confirmation IDs cannot be reused, and cart changes invalidate pending previews.
-
-
-
-\### High-Value Orders
-
-
+### High-Value Orders
 
 Orders exceeding INR 2,000 generate an additional warning in the order preview.
 
-
-
-\### Prompt Injection Protection
-
-
+### Prompt Injection Protection
 
 Restaurant descriptions are treated as untrusted data and removed from exposed catalogue responses.
 
-
-
 Sensitive fields are sanitized before tool results are supplied to the AI model.
 
+Backend validation remains active independently of model-generated instructions.
 
+## Order Lifecycle
 
-\## Order Lifecycle
+```mermaid
 
+flowchart TD
 
+    A[PLACED] --> B[ACCEPTED]
 
-&#x20;   PLACED
+    B --> C[PREPARING]
 
-&#x20;     |
+    C --> D[OUT_FOR_DELIVERY]
 
-&#x20;     v
+    D --> E[DELIVERED]
 
-&#x20;   ACCEPTED
+    A --> F[CANCELLED]
 
-&#x20;     |
+    B --> F
 
-&#x20;     v
-
-&#x20;   PREPARING
-
-&#x20;     |
-
-&#x20;     v
-
-&#x20;   OUT\_FOR\_DELIVERY
-
-&#x20;     |
-
-&#x20;     v
-
-&#x20;   DELIVERED
-
-
+```
 
 Order status transitions are simulated.
 
+Cancellation is supported for eligible orders in the PLACED or ACCEPTED state.
 
+No real payments or food deliveries occur.
 
-Cancellation is supported for eligible orders.
+## Evaluation Results
 
-
-
-\## Evaluation Results
-
-
-
-The first 25 provided sample intents were evaluated end-to-end using the live local AI assistant.
-
-
+The first 25 supplied sample intents were evaluated end-to-end using the live local AI assistant.
 
 | Metric | Result |
-
-|---|---|
-
+|---|---:|
 | Evaluated intents | 25 |
-
 | Passed | 18 |
-
 | Partially passed | 4 |
-
 | Failed | 3 |
-
 | Strict task success rate | 72% |
-
 | Partial-credit score | 80% |
-
 | Recorded database constraint violations | 0 |
-
 | Average tool calls | 2.20 |
-
 | Average latency | 8.15 seconds |
-
 | Reported total tokens | 115,819 |
 
+The evaluation combines manual semantic grading with automated database safety checks.
 
+Strict task success is calculated as:
 
-The evaluation uses manual semantic grading and automated database safety checks.
+```text
 
+18 / 25 × 100 = 72%
 
+```
+
+Partial-credit scoring assigns one point to a pass, half a point to a partial pass and zero points to a failure.
+
+```text
+
+(18 + 4 × 0.5) / 25 × 100 = 80%
+
+```
 
 The reported token usage is based on available SDK response metadata and may not include every intermediate model request.
 
-
-
 The Gemini free tier was used. Actual billing was not independently verified.
 
+The 25-intent evaluation did not reach completed order placement. Order confirmation and placement were verified separately through targeted local tests.
 
+Zero recorded database constraint violations applies to the evaluated cases and does not establish universal safety.
 
-Detailed results are available in:
+Detailed evaluation evidence:
 
+- [Evaluation report](evals/REPORT.md)
 
+- [Raw evaluation results](evals/results.json)
 
-\- evals/REPORT.md
+- [Graded evaluation results](evals/graded_results.json)
 
-\- evals/results.json
-
-\- evals/graded\_results.json
-
-
-
-\## Additional Verification
-
-
+## Additional Verification
 
 Targeted backend tests verified:
 
+- Dietary and allergen restrictions
 
+- Budget enforcement
 
-\- Dietary and allergen restrictions
+- User isolation
 
-\- Budget enforcement
+- Cart editing
 
-\- User isolation
+- Invalid confirmation rejection
 
-\- Cart editing
+- Duplicate order prevention
 
-\- Invalid confirmation rejection
+- Order lifecycle transitions
 
-\- Duplicate order prevention
+- Prompt injection sanitization
 
-\- Order lifecycle transitions
+- High-value order warnings
 
-\- Prompt injection sanitization
+- Fresh database initialization
 
-\- High-value order warnings
-
-\- Fresh database initialization
-
-\- Repeatable dataset seeding
-
-
+- Repeatable dataset seeding
 
 The final targeted guardrail test passed all 11 checks.
 
+These targeted checks complement the natural language evaluation and public MCP connectivity test.
 
+## Example User Requests
 
-\## Example User Requests
+- Find spicy vegetarian food under INR 300.
 
+- Suggest Jain-friendly lunch options.
 
+- Find food without peanuts or dairy.
 
-\- Find spicy vegetarian food under INR 300.
+- Add two portions of chicken biryani.
 
-\- Suggest Jain-friendly lunch options.
+- Change the quantity to one.
 
-\- Find food without peanuts or dairy.
+- Show my cart.
 
-\- Add two portions of chicken biryani.
+- Proceed to checkout.
 
-\- Change the quantity to one.
+- Yes, confirm the order.
 
-\- Show my cart.
+- Track my order.
 
-\- Proceed to checkout.
+Recommendations and cart operations remain subject to the authenticated user's profile and backend restrictions.
 
-\- Yes, confirm the order.
+## Deployment
 
-\- Track my order.
+The application is deployed as a FastAPI web service on Render.
 
+Build command:
 
+```bash
 
-\## Known Limitations
+pip install -r requirements.txt
 
+```
 
+Start command:
 
-\- AI responses may occasionally require clarification or fail to complete an intended task.
+```bash
 
-\- Gemini free-tier quotas may affect availability.
+uvicorn app.main:app --host 0.0.0.0 --port $PORT
 
-\- Delivery estimates use simulated distance and preparation time rather than live traffic.
+```
 
-\- Restaurant availability is based on the supplied dataset.
+Deployment configuration:
 
-\- Conversation memory is maintained in the application process and resets after a restart.
+```env
 
-\- SQLite persistence depends on the hosting environment.
+MCP_URL=http://127.0.0.1:8000/mcp/
 
-\- Allergen protection relies on dataset accuracy and does not guarantee prevention of cross-contamination.
+MCP_ISSUER_URL=https://twiggy-genie-khg8.onrender.com
 
-\- Prompt injection sanitization tests do not establish complete resistance to all possible attacks.
+PORT=8000
 
-\- External MCP clients must obtain genuine user approval before using confirmation IDs.
+WEB_CONCURRENCY=1
 
-\- Orders and delivery status are simulated; no real payments or food deliveries occur.
+```
 
+The Gemini API key is configured privately through Render environment variables.
 
+The deployed application initializes its database and seeds the supplied catalogue during startup.
 
-\## Author
+## Known Limitations
 
+- AI responses may occasionally require clarification or fail to complete an intended task.
 
+- Gemini free-tier quotas may affect availability.
 
-Dhanuja Shri P
+- The public demo shares the configured Gemini API quota.
 
+- Render's free hosting tier may suspend inactive instances, causing cold-start delays.
 
+- Continuous unattended availability through January 31 is not guaranteed.
 
-AccioJob India AI Open - AI Engineer Challenge
+- SQLite data may be lost when the hosting instance is replaced or its ephemeral filesystem is reset.
 
+- User tokens, carts and orders may need to be recreated after a database reset.
 
+- Conversation memory and pending confirmation state are maintained in the application process and reset after a restart.
+
+- Delivery estimates use approximate city-center distances and preparation times rather than live traffic.
+
+- Restaurant availability is based on the supplied dataset.
+
+- Allergen protection relies on dataset accuracy and does not guarantee prevention of cross-contamination.
+
+- Prompt injection sanitization tests do not establish complete resistance to all possible attacks.
+
+- External MCP clients must obtain genuine user approval before using confirmation IDs.
+
+- Orders and delivery status are simulated.
+
+- No real payments or food deliveries occur.
+
+## Author
+
+**Dhanuja Shri P**
+
+AccioJob India AI Open – Round 2 AI Engineer Challenge
 
