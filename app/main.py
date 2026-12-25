@@ -677,8 +677,30 @@ def advance_my_order(
 # MCP SERVER INTEGRATION
 # --------------------------------------------------
 
+from mcp.server.transport_security import TransportSecuritySettings
+
+mcp_transport_security = TransportSecuritySettings(
+    enable_dns_rebinding_protection=True,
+    validate_host=True,
+    validate_origin=True,
+    allowed_hosts=[
+        "localhost",
+        "localhost:8000",
+        "127.0.0.1",
+        "127.0.0.1:8000",
+        "twiggy-genie-khg8.onrender.com",
+        "twiggy-genie-khg8.onrender.com:443",
+    ],
+    allowed_origins=[
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
+        "https://twiggy-genie-khg8.onrender.com",
+    ],
+)
+
 mcp_app = mcp_server.streamable_http_app(
-    streamable_http_path="/"
+    streamable_http_path="/",
+    transport_security=mcp_transport_security
 )
 
 app.mount("/mcp", mcp_app)
